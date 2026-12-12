@@ -49,16 +49,23 @@ MUST_HAVE = ["mag"]
 RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
 
 
-def get_data(url, params):
-    """Request API data. Return JSON, or None if the request fails."""
-    try:
-        response = requests.get(url, params=params, timeout=15)
-        response.raise_for_status()
-        return response.json()
 
-    except requests.RequestException as error:
-        print("Could not get the data:", error)
-        return None
+class EarthquakeSource:
+    def __init__(self, url, params):
+        self.url = url
+        self.params = params
+
+    def fetch(self):
+        """Request API data. Return JSON, or None if the request fails."""
+        try:
+            response = requests.get(self.url, params=self.params, timeout=15)
+            response.raise_for_status()
+            return response.json()
+
+        except requests.RequestException as error:
+            print("Could not get the data:", error)
+            return None
+
 
 
 def make_table(data, records_key):
@@ -105,7 +112,8 @@ def save_data(df, path):
 if __name__ == "__main__":
     print("BENEATH | Fetching earthquake data")
 
-    data = get_data(URL, PARAMS)
+    source = EarthquakeSource(URL, PARAMS)
+    data = source.fetch()
 
     if data is not None:
         table = make_table(data, RECORDS_KEY)
