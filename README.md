@@ -96,4 +96,4 @@ Cheikh Ahmed Tidiane Dione, M01144875. Built for CST1510 at Middlesex University
 
 - Data from the [USGS Earthquake Catalog API](https://earthquake.usgs.gov/fdsnws/event/1/) and development guidance from the CST1510 lab materials.
 - Built with [Streamlit](https://streamlit.io/), [pandas](https://pandas.pydata.org/), [Requests](https://pypi.org/project/requests/), and [bcrypt](https://pypi.org/project/bcrypt/).
-- ChatGPT assisted with refining parts of the implementation, checking behaviour, writing setup instructions, and preparing automated tests.
+- ChatGPT assisted with refining parts of the implementation, checking behaviour , and preparing automated tests.
