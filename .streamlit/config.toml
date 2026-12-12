@@ -1,0 +1,30 @@
+# BENEATH - Midnight Theme
+
+[theme]
+base = "dark"
+primaryColor = "#82B5FF"
+backgroundColor = "#080F20"
+secondaryBackgroundColor = "#101F38"
+textColor = "#F0F5FF"
+borderColor = "#2A4164"
+baseRadius = "0.85rem"
+showWidgetBorder = true
+
+# Colours used for charts and visualisations
+chartCategoricalColors = [
+    "#74F1D9",
+    "#82B5FF",
+    "#B7ABFF",
+    "#FFC28B",
+    "#FF91BC",
+    "#5BC6FC"
+]
+
+# Sidebar appearance
+[theme.sidebar]
+backgroundColor = "#0C192E"
+secondaryBackgroundColor = "#192C49"
+
+# Streamlit interface
+[client]
+toolbarMode = "minimal"
