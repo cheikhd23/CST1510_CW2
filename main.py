@@ -1,3 +1,5 @@
+from pathlib import Path
+from app_model.records import load_csv
 import streamlit as st
 from contextlib import closing
 
@@ -18,11 +20,19 @@ st.set_page_config(
 
 # Initialise the user's session.
 init_session()
-# Create the users table if it does not already exist.
+
+# Create the database tables when the app starts.
 with closing(connect_database()) as conn:
     create_user_table(conn)
 
+    # Check if the earthquake records table already exists.
+    table = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='records'"
+    ).fetchone()
 
+    # Load my earthquake dataset on the first launch.
+    if table is None:
+        load_csv(conn, Path(__file__).parent / "DATA" / "raw.csv")
 # Show the home page when the user is logged in.
 if st.session_state["logged_in"]:
 
