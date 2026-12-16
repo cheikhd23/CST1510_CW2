@@ -164,3 +164,11 @@ Cheikh Ahmed Tidiane Dione, M01144875. Built for CST1510 at Middlesex University
   and the Groq API.
 - ChatGPT assisted with debugging, refining parts of the implementation,
  improving documentation and organising and the video demonstration.
+
+## Live Application
+
+🌍 [Launch BENEATH](https://beneath-earthquakes.streamlit.app/)
+
+The application is deployed on Streamlit Community Cloud.
+Create an account and log in to explore the earthquake
+dataset, dashboard, record management and AI assistant.
